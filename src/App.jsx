@@ -27,6 +27,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(280);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [showAbout, setShowAbout] = useState(false);
   const messagesEndRef = useRef(null);
 
   const activeMessages = activeConvId ? messages[activeConvId] || [] : [];
@@ -112,8 +113,8 @@ export default function App() {
         <Sidebar
           conversations={conversations}
           activeId={activeConvId}
-          onSelect={(id) => { setActiveConvId(id); setError(null); }}
-          onNewChat={createNewChat}
+          onSelect={(id) => { setActiveConvId(id); setError(null); setShowAbout(false); }}
+          onNewChat={() => { createNewChat(); setShowAbout(false); }}
           onDeleteChat={deleteChat}
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
@@ -121,6 +122,8 @@ export default function App() {
           onWidthChange={setSidebarWidth}
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
+          showAbout={showAbout}
+          onShowAbout={() => { setShowAbout(true); setActiveConvId(null); setSidebarOpen(false); }}
         />
 
         <main className="chat-area">
@@ -140,7 +143,51 @@ export default function App() {
 
           {/* Messages */}
           <div className="messages-container" id="messages-container">
-            {activeMessages.length === 0 && !isLoading ? (
+            {showAbout ? (
+              <div className="about-page">
+                <div className="about-page-icon">🤖</div>
+                <h1 className="about-page-title">Qwen2.5-Coder-7B-Instruct</h1>
+                <div className="about-page-badge">Code LLM · 7B Parameters · 128K Context</div>
+                <div className="about-page-content">
+                  <div className="about-card">
+                    <h3>// Overview</h3>
+                    <p>
+                      Qwen2.5-Coder-7B-Instruct is an advanced code-specialized large language model
+                      developed by Alibaba's Qwen team. It is instruction-tuned for accurate and
+                      helpful code generation, debugging, explanation, and optimization tasks.
+                    </p>
+                  </div>
+                  <div className="about-card">
+                    <h3>// Capabilities</h3>
+                    <ul>
+                      <li>Code generation across <strong>90+ programming languages</strong></li>
+                      <li>Intelligent debugging and error detection</li>
+                      <li>Code explanation and documentation</li>
+                      <li>Refactoring and optimization suggestions</li>
+                      <li>128K token context window for large codebases</li>
+                    </ul>
+                  </div>
+                  <div className="about-card">
+                    <h3>// Model Details</h3>
+                    <ul>
+                      <li><strong>Architecture:</strong> Transformer decoder-only</li>
+                      <li><strong>Parameters:</strong> 7 Billion</li>
+                      <li><strong>Context Length:</strong> 131,072 tokens</li>
+                      <li><strong>License:</strong> Apache 2.0</li>
+                      <li><strong>Developer:</strong> Alibaba Qwen Team</li>
+                    </ul>
+                  </div>
+                  <a
+                    className="about-page-link"
+                    href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on HuggingFace →
+                  </a>
+                </div>
+              </div>
+            ) : activeMessages.length === 0 && !isLoading ? (
               <div className="welcome-screen">
                 <div className="welcome-icon">
                   <Terminal size={36} />

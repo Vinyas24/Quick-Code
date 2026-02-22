@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { Plus, MessageSquare, Cpu, X, GripVertical, History } from 'lucide-react';
+import { Plus, MessageSquare, Cpu, X, GripVertical, History, Info } from 'lucide-react';
 
 export default function Sidebar({
   conversations,
@@ -13,6 +13,8 @@ export default function Sidebar({
   onWidthChange,
   collapsed,
   onToggleCollapse,
+  showAbout,
+  onShowAbout,
 }) {
   const [isResizing, setIsResizing] = useState(false);
   const sidebarRef = useRef(null);
@@ -124,24 +126,17 @@ export default function Sidebar({
           )}
         </div>
 
-        {/* About Section */}
-        {!collapsed && (
-          <div className="sidebar-about">
-            <div className="sidebar-about-title">// about model</div>
-            <p className="sidebar-about-text">
-              Powered by{' '}
-              <a
-                href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Qwen2.5-Coder-7B
-              </a>
-              , an advanced code-specialized LLM by Alibaba. Excels at code generation,
-              debugging, and reasoning across 90+ programming languages with 128K context window.
-            </p>
-          </div>
-        )}
+        <div className="sidebar-divider" />
+
+        {/* About Model nav */}
+        <div
+          className={`conversation-item about-nav-item ${showAbout ? 'active' : ''}`}
+          onClick={onShowAbout}
+          title="About Model"
+        >
+          <Info size={14} />
+          {!collapsed && <span className="conversation-title">about_model()</span>}
+        </div>
 
         {/* Footer */}
         {!collapsed && (

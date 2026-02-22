@@ -293,6 +293,24 @@ body {
   color: var(--neon-blue);
 }
 
+/* About nav item */
+.about-nav-item {
+  color: var(--neon-blue) !important;
+  border: 1px solid rgba(60, 130, 255, 0.15);
+  background: rgba(60, 130, 255, 0.04);
+}
+
+.about-nav-item:hover {
+  background: rgba(60, 130, 255, 0.1) !important;
+  border-color: rgba(60, 130, 255, 0.3);
+}
+
+.about-nav-item.active {
+  background: rgba(60, 130, 255, 0.12) !important;
+  border-color: rgba(60, 130, 255, 0.35);
+  box-shadow: 0 0 12px rgba(60, 130, 255, 0.08);
+}
+
 /* Delete chat button */
 .delete-chat-btn {
   display: flex;
@@ -398,6 +416,130 @@ body {
 }
 
 /* ======================== */
+/*       ABOUT PAGE         */
+/* ======================== */
+
+.about-page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 24px;
+  animation: fadeInUp 0.5s ease;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.about-page-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.about-page-title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--neon-blue);
+  text-shadow: 0 0 25px rgba(60, 130, 255, 0.3);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.about-page-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: rgba(60, 130, 255, 0.08);
+  border: 1px solid rgba(60, 130, 255, 0.2);
+  border-radius: 20px;
+  font-size: var(--fs-xs);
+  color: var(--neon-blue);
+  letter-spacing: 1px;
+  margin-bottom: 28px;
+}
+
+.about-page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.about-card {
+  padding: 20px;
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--glass-blur));
+  border: var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+}
+
+.about-card h3 {
+  font-size: var(--fs-sm);
+  color: var(--neon-blue);
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.about-card p {
+  font-size: var(--fs-base);
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.about-card ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-card ul li {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  padding-left: 16px;
+  position: relative;
+}
+
+.about-card ul li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--neon-blue);
+  font-weight: bold;
+}
+
+.about-card ul li strong {
+  color: var(--neon-blue);
+}
+
+.about-page-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 12px 24px;
+  background: rgba(60, 130, 255, 0.08);
+  border: 1px solid rgba(60, 130, 255, 0.25);
+  border-radius: var(--radius);
+  color: var(--neon-blue);
+  font-family: var(--font-code);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  letter-spacing: 0.5px;
+}
+
+.about-page-link:hover {
+  background: rgba(60, 130, 255, 0.15);
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 20px rgba(60, 130, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* ======================== */
 /*       CHAT AREA          */
 /* ======================== */
 
@@ -481,7 +623,7 @@ body {
   flex-direction: column;
   gap: 20px;
   scroll-behavior: smooth;
-  max-width: 820px;
+  max-width: 95%;
   margin: 0 auto;
   width: 100%;
 }
@@ -588,7 +730,7 @@ body {
   display: flex;
   gap: 14px;
   animation: fadeInUp 0.35s ease;
-  max-width: 85%;
+  max-width: 100%;
 }
 
 .message.user {
@@ -776,7 +918,7 @@ body {
   gap: 14px;
   animation: fadeInUp 0.35s ease;
   align-self: flex-start;
-  max-width: 85%;
+  max-width: 100%;
 }
 
 .typing-dots {
@@ -853,7 +995,7 @@ body {
 .chat-input-area {
   padding: 16px 24px 24px;
   background: linear-gradient(to top, var(--bg-primary), transparent);
-  max-width: 820px;
+  max-width: 65%;
   margin: 0 auto;
   width: 100%;
 }
@@ -946,7 +1088,7 @@ body {
   gap: 8px;
   animation: fadeInUp 0.35s ease;
   align-self: flex-start;
-  max-width: 85%;
+  max-width: 100%;
   margin-left: 50px;
 }
 
