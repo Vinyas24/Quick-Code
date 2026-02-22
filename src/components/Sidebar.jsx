@@ -124,6 +124,25 @@ export default function Sidebar({
           )}
         </div>
 
+        {/* About Section */}
+        {!collapsed && (
+          <div className="sidebar-about">
+            <div className="sidebar-about-title">// about model</div>
+            <p className="sidebar-about-text">
+              Powered by{' '}
+              <a
+                href="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Qwen2.5-Coder-7B
+              </a>
+              , an advanced code-specialized LLM by Alibaba. Excels at code generation,
+              debugging, and reasoning across 90+ programming languages with 128K context window.
+            </p>
+          </div>
+        )}
+
         {/* Footer */}
         {!collapsed && (
           <div className="sidebar-footer">

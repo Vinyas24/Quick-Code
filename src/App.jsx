@@ -26,6 +26,7 @@ export default function App() {
   const [error, setError] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(280);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const messagesEndRef = useRef(null);
 
   const activeMessages = activeConvId ? messages[activeConvId] || [] : [];
@@ -118,6 +119,8 @@ export default function App() {
           onClose={() => setSidebarOpen(false)}
           width={sidebarWidth}
           onWidthChange={setSidebarWidth}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((prev) => !prev)}
         />
 
         <main className="chat-area">
