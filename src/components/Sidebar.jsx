@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { Plus, MessageSquare, Cpu, X, GripVertical, History, Info } from 'lucide-react';
+import { Plus, MessageSquare, Terminal, X, GripVertical, History, Info } from 'lucide-react';
 
 export default function Sidebar({
   conversations,
@@ -66,7 +66,7 @@ export default function Sidebar({
       >
         {/* Header — click logo to toggle collapse */}
         <div className="sidebar-header" onClick={onToggleCollapse} title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-          <Cpu size={22} color="#3c82ff" />
+          <Terminal size={22} color="#3c82ff" />
           {!collapsed && (
             <div className="sidebar-logo">
               <span className="bracket">&lt;</span>
