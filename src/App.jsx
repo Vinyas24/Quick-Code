@@ -81,6 +81,11 @@ export default function App() {
       }
 
       const userMsg = { role: 'user', content: text };
+
+      // Snapshot history BEFORE adding the new user message (for context)
+      const historySnapshot = (messages[convId] || []).slice(-10);
+
+      // Add user message immediately
       setMessages((prev) => ({
         ...prev,
         [convId]: [...(prev[convId] || []), userMsg],
@@ -88,14 +93,41 @@ export default function App() {
       setError(null);
       setIsLoading(true);
 
-      try {
-        const response = await sendToQwenCoder(text);
+      // Insert a placeholder assistant message that we'll stream into
+      const assistantPlaceholderId = generateId();
+      setMessages((prev) => ({
+        ...prev,
+        [convId]: [
+          ...(prev[convId] || []),
+          { role: 'assistant', content: '', _id: assistantPlaceholderId },
+        ],
+      }));
 
-        setMessages((prev) => ({
-          ...prev,
-          [convId]: [...(prev[convId] || []), { role: 'assistant', content: response }],
-        }));
+      try {
+        await sendToQwenCoder(
+          historySnapshot,
+          text,
+          // onChunk — append each streaming delta to the assistant message
+          (delta) => {
+            setMessages((prev) => {
+              const msgs = prev[convId] || [];
+              const lastIdx = msgs.length - 1;
+              if (lastIdx < 0 || msgs[lastIdx].role !== 'assistant') return prev;
+              const updated = msgs.map((m, i) =>
+                i === lastIdx ? { ...m, content: m.content + delta } : m
+              );
+              return { ...prev, [convId]: updated };
+            });
+          }
+        );
       } catch (err) {
+        // Remove the empty placeholder on error
+        setMessages((prev) => {
+          const msgs = (prev[convId] || []).filter(
+            (m) => !(m.role === 'assistant' && m.content === '')
+          );
+          return { ...prev, [convId]: msgs };
+        });
         setError(err.message || 'Something went wrong. Please try again.');
       } finally {
         setIsLoading(false);
@@ -212,10 +244,12 @@ export default function App() {
               </div>
             ) : (
               <>
-                {activeMessages.map((msg, i) => (
-                  <ChatMessage key={i} role={msg.role} content={msg.content} />
-                ))}
-                {isLoading && <TypingIndicator />}
+                {activeMessages
+                  .filter((msg) => !(msg.role === 'assistant' && msg.content === '' && !isLoading))
+                  .map((msg, i) => (
+                    <ChatMessage key={i} role={msg.role} content={msg.content} isStreaming={isLoading && i === activeMessages.length - 1 && msg.role === 'assistant'} />
+                  ))}
+                {isLoading && (activeMessages.length === 0 || activeMessages[activeMessages.length - 1]?.content === '') && <TypingIndicator />}
                 {error && (
                   <div className="error-message">
                     <span style={{ fontSize: 16 }}>⚠</span>
